@@ -48,9 +48,18 @@
         (string/replace (str gp "/")
                         ""))))
 
-(defn file-git-url [{:keys [git-url branch]}
-                    file-path]
-  (format "%s/blob/%s/%s"
-          git-url
-          branch
-          file-path))
+(def default-url-template
+  "URL template used for GitHub-style links."
+  "{git-url}/blob/{branch}/{path}")
+
+(defn file-git-url
+  "Builds a link to a source file in a remote repo.
+  The optional `:url-template` of the remote-repo config may contain the
+  placeholders `{git-url}`, `{branch}` and `{path}`, e.g. for Forgejo/Gitea:
+  `\"{git-url}/src/branch/{branch}/{path}\"`."
+  [{:keys [git-url branch url-template]}
+   file-path]
+  (-> (or url-template default-url-template)
+      (string/replace "{git-url}" (str git-url))
+      (string/replace "{branch}" (str branch))
+      (string/replace "{path}" (str file-path))))

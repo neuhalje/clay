@@ -806,7 +806,7 @@
 ;; | `:base-target-path` | the output directory |  `"temp"` |
 ;; | `:base-source-path` | where to find `:source-path` | `"notebooks"` |
 ;; | `:clean-up-target-dir` | delete (!) target directory before repopulating it  | `true` |
-;; | `:remote-repo` | linking to source | `{:git-url "https://github.com/scicloj/clay" :branch  "main"}` |
+;; | `:remote-repo` | linking to source; optional `:url-template` to adapt links to source (placeholders `{git-url}`, `{branch}`, `{path}`; default `"{git-url}/blob/{branch}/{path}"`), e.g. for Forgejo/Gitea `"{git-url}/src/branch/{branch}/{path}"` | `{:git-url "https://github.com/scicloj/clay" :branch  "main"}` |
 ;; | `:hide-info-line` | hiding the source reference at the bottom | `true` |
 ;; | `:hide-ui-header` | hiding the ui info at the top | `true` |
 ;; | `:pprint-margin` | result rendering will try to wrap anything going beyond this value | `nil` or `72` |
